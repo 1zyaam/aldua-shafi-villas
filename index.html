@@ -6,8 +6,27 @@
 <title>Shafi Villas Faisalabad — Al Dua Properties</title>
 <meta name="description" content="Shafi Villas Faisalabad — on-ground plots, 6 saal ki aasan qistain. WhatsApp par maloomat lein: 0306 5009203">
 <script>
-// Foran WhatsApp kholo, message pehle se likha hoga — bas Send dabana hai.
-location.replace("https://api.whatsapp.com/send?phone=923065009203&text=Assalamualaikum!%20Shafi%20Villas%20plot%20ki%20maloomat%20chahiye.");
+// Mobile par SEEDHA WhatsApp app kholo — koi darmiyani "Open app / Continue" page nahi.
+// Android: intent:// (WhatsApp app direct), iPhone: whatsapp://, Desktop: wa.me
+(function(){
+  var phone="923065009203";
+  var text=encodeURIComponent("Assalamualaikum! Shafi Villas plot ki maloomat chahiye.");
+  var ua=navigator.userAgent||"";
+  var isAndroid=/Android/i.test(ua);
+  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+  var url;
+  if(isAndroid){
+    url="intent://send?phone="+phone+"&text="+text+"#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url="+encodeURIComponent("https://wa.me/"+phone+"?text="+text)+";end";
+  }else if(isIOS){
+    url="whatsapp://send?phone="+phone+"&text="+text;
+  }else{
+    url="https://wa.me/"+phone+"?text="+text;
+  }
+  window.__waUrl=url;
+  // Foran app kholo
+  location.href=url;
+  // Agar app na khule (WhatsApp install nahi), 2.5s baad wa.me fallback sirf mobile par button se milega
+})();
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,8 +42,12 @@ p{font-size:18px;opacity:.92;max-width:420px}
 <body>
 <h1>Shafi Villas Faisalabad</h1>
 <p>On-ground plots — 3, 4, 5 aur 7 marla<br>6 saal ki aasan qistain</p>
-<a class="btn" href="https://api.whatsapp.com/send?phone=923065009203&text=Assalamualaikum!%20Shafi%20Villas%20plot%20ki%20maloomat%20chahiye.">WhatsApp Par Message Karein<small>0306 5009203 — message likha milega, bas Send dabayein</small></a>
+<a id="waBtn" class="btn" href="https://wa.me/923065009203?text=Assalamualaikum!%20Shafi%20Villas%20plot%20ki%20maloomat%20chahiye.">WhatsApp Par Message Karein<small>0306 5009203 — message likha milega, bas Send dabayein</small></a>
 <p>WhatsApp khud na khule to upar wale bare button par tap karein.</p>
 <a class="call" href="tel:+923065009203">Ya call karein: 0306 5009203</a>
+<script>
+// Button bhi wahi direct-app link use kare (mobile par darmiyani page bilkul nahi)
+if(window.__waUrl){document.getElementById("waBtn").href=window.__waUrl;}
+</script>
 </body>
 </html>
